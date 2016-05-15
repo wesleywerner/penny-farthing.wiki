@@ -1,3 +1,3 @@
 # Penny Farthing WIKI
 
-1. Program Flow
+1. [[Design Pattern]]
