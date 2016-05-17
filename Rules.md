@@ -161,3 +161,39 @@ When storing your dealt cards on the `cards` object, we refer to the same zones 
   
   };
 ```
+
+# The allowDragEvent Function
+
+This is called when the player starts a drag action. The [[dragged object|drag drop objects]] contains information about the cards involved, the grid position and zone.
+
+```
+  template.allowDragEvent = function(dragged) {
+    
+    // Only allow single drags:
+    return dragged.cards.length == 1;
+    
+  };
+```
+
+# The dropEvent Function
+
+This is called when a drop action completed. This only happens if the `allowDragEvent` returned `true` earlier.
+
+The [[dropped object|drag drop objects]] contains information about the cards involved, the grid position and zone.
+
+
+```
+  template.dropEvent = function(dragged, dropped) {
+   
+    if (dragged.zone == 'tableau' && dropped.zone == 'hand') {
+
+        // discard our hand
+        game.controller.place(game.controller.take('hand'), 'discard')
+        
+        // place new card in hand
+        game.controller.place(dragged.cards[0], 'hand');
+
+    };
+    
+  };
+```
