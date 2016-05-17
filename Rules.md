@@ -108,3 +108,13 @@ The zones (white) highlighted here span across multiple grid spaces (blue).
 ![Zones](https://github.com/wesleywerner/penny-farthing/blob/master/doc/zones.png)
 
 Later you will see how easily we can deal cards into these zones, and move them around in the drop event.
+
+# The requestRulesWording Function
+
+This return the wording for your game rules. You can return a plain string, or HTML formatted markup.
+
+```
+  template.requestRulesWording = function() {
+    return `<p>This is a template game you can use to build your own card games.</p><p>The rules are simple:</p> <ul><li>Pick any top card to replace your current hand, which will be discarded</li><li>If you pick up the joker you win the game.</li></ul>`;
+  };
+```
