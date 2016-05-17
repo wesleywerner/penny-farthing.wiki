@@ -45,9 +45,41 @@ We wrap our script in a closure to prevent littering the namespace.
 })();
 ````
 
-# Grid System
+# The requestLayout Function
 
 The layout of the play field works on a grid system. 
+
+```
+  template.requestLayout = function() {
+    
+    var layout = { };
+    
+    // Number of columns and rows our game will need.
+    layout.columnsRequested = 6;
+    layout.rowsRequested = 4;
+    
+    return layout;
+    
+  };
+```
+
+## Grid System
+
+The `columnsRequested` and `rowsRequested` values determine our play field. Cards are resize to fit so more columns mean smaller cards. Some example grids to give a visual understanding:
+
+**A 3x1 Grid**  
+![3x1 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-3x1.png)
+
+**A 6x2 Grid**  
+![6x2 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-6x2.png)
+
+**A 10x4 Grid**  
+![10x4 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-10x4.png)
+
+## Zones
+
+Zones can occupy a single grid space, or span multiple grid spaces. Zones provide an easy way to tell the game where to place cards. Zones are measure in grid column/row positions.
+
 
 ```
   template.requestLayout = function() {
@@ -71,13 +103,8 @@ The layout of the play field works on a grid system.
   };
 ```
 
-The `columnsRequested` and `rowsRequested` values determine our play field. Cards are resize to fit so more columns mean smaller cards. Some example grids to give a visual understanding:
+The zones (white) highlighted here span across multiple grid spaces (blue).
 
-**A 3x1 Grid**  
-![3x1 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-3x1.png)
+![Zones](https://github.com/wesleywerner/penny-farthing/blob/master/doc/zones.png)
 
-**A 6x2 Grid**  
-![6x2 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-6x2.png)
-
-**A 10x4 Grid**  
-![10x4 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-10x4.png)
+Later you will see how easily we can deal cards into these zones, and move them around in the drop event.
