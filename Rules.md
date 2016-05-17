@@ -44,3 +44,40 @@ We wrap our script in a closure to prevent littering the namespace.
 
 })();
 ````
+
+# Grid System
+
+The layout of the play field works on a grid system. 
+
+```
+  template.requestLayout = function() {
+    
+    var layout = { };
+    
+    // Number of columns and rows our game will need.
+    layout.columnsRequested = 6;
+    layout.rowsRequested = 4;
+    
+    // Play zones
+    layout.zones = {
+      'tableau': { col:1, row:2, width:6, height:3 },
+      'reserve': { col:1, row:1, width:1, height:1 },
+      'discard': { col:2, row:1, width:1, height:1 },
+      'hand': { col:6, row:1, width:1, height:1 }
+    };
+
+    return layout;
+    
+  };
+```
+
+The `columnsRequested` and `rowsRequested` values determine our play field. Cards are resize to fit so more columns mean smaller cards. Some example grids to give a visual understanding:
+
+**A 3x1 Grid**  
+![3x1 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-3x1.png)
+
+**A 6x2 Grid**  
+![6x2 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-6x2.png)
+
+**A 10x4 Grid**  
+![10x4 Grid](https://github.com/wesleywerner/penny-farthing/blob/master/doc/grid-10x4.png)
