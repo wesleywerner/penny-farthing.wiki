@@ -118,3 +118,46 @@ This return the wording for your game rules. You can return a plain string, or H
     return `<p>This is a template game you can use to build your own card games.</p><p>The rules are simple:</p> <ul><li>Pick any top card to replace your current hand, which will be discarded</li><li>If you pick up the joker you win the game.</li></ul>`;
   };
 ```
+
+# The requestDeal Function
+
+This function handles dealing a new game. It receives a [[dealer|deck]] (for creating new decks), and a `cards` object where you place your dealt cards.
+
+When storing your dealt cards on the `cards` object, we refer to the same zones you set up earlier.
+
+```
+  template.requestDeal = function(dealer, cards) {
+    
+    // create a new deck, fill and shuffle it.
+    var deck = dealer.new();
+    deck.fill();
+    deck.shuffle();
+    
+    // take the top cards as our hand
+    cards.hand = deck.take();
+    
+    // face our hand up. Since a hand is a pile of cards, get the first item from this pile.
+    cards.hand.get().up = true;
+    
+    // add the joker to the deck and reshuffle.
+    // the joker value can be 101, 102 or 103, each corresponding
+    // to a different image of the joker
+    deck.add(deck.card(103, 'JOKER'));
+    deck.shuffle();
+    
+    // face all the cards up
+    deck.cards.forEach(function(card){
+      card.up = true;
+    });
+
+    // tableau (an array of six piles)
+    cards.tableau = [ ];
+    for (var i = 0; i <= 5; i++) {
+      cards.tableau[i] = deck.take(9);
+    };
+    
+    // any zones we do not initialize (reserve, discard) will get set
+    // to empty piles for us when our deal function ends.
+  
+  };
+```
