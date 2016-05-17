@@ -197,3 +197,15 @@ The [[dropped object|drag drop objects]] contains information about the cards in
     
   };
 ```
+
+# The setup Function
+
+Called when your game is ready to start. Usually we request from the [[controller]] to begin the deal.
+
+```
+  template.setup = function() {
+  
+    game.controller.deal();
+  
+  };
+```
